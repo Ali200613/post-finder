@@ -22,7 +22,7 @@
   --blue: #1f4dff;
   --sun: #ffd60a;
   --soft: #e7e5ee;
-  --x: #18171c; --reddit: #ff4500; --fb: #1877f2; --bsky: #0a7aff;
+  --x: #18171c; --reddit: #ff4500; --fb: #1877f2; --bsky: #0a7aff; --itch: #e8484f;
   --good: #11804a; --good-bg: #d9f5e5; --warn: #9a5b00; --warn-bg: #fff0c9;
   --display: "Syne", "Arial Black", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
@@ -35,7 +35,7 @@
   :root:not([data-theme="light"]) {
     --paper: #131218; --card: #1d1c24; --ink: #f3f1ea; --muted: #a7a4b3; --line: #f3f1ea;
     --pink: #ff5cad; --blue: #7a93ff; --sun: #ffe14d; --soft: #2a2833;
-    --x: #f3f1ea; --reddit: #ff7a45; --fb: #5e9fff; --bsky: #4fa5ff;
+    --x: #f3f1ea; --reddit: #ff7a45; --fb: #5e9fff; --bsky: #4fa5ff; --itch: #ff6b70;
     --good: #6fdc9b; --good-bg: #173726; --warn: #ffc767; --warn-bg: #3a2b0d;
     color-scheme: dark;
   }
@@ -43,7 +43,7 @@
 :root[data-theme="dark"] {
   --paper: #131218; --card: #1d1c24; --ink: #f3f1ea; --muted: #a7a4b3; --line: #f3f1ea;
   --pink: #ff5cad; --blue: #7a93ff; --sun: #ffe14d; --soft: #2a2833;
-  --x: #f3f1ea; --reddit: #ff7a45; --fb: #5e9fff; --bsky: #4fa5ff;
+  --x: #f3f1ea; --reddit: #ff7a45; --fb: #5e9fff; --bsky: #4fa5ff; --itch: #ff6b70;
   --good: #6fdc9b; --good-bg: #173726; --warn: #ffc767; --warn-bg: #3a2b0d;
   color-scheme: dark;
 }
@@ -199,6 +199,7 @@ a.search:hover::after { transform: translate(2px, -2px); }
 .subs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 14px; }
 .subs a { font: 400 13px/1 var(--mono); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 9px; }
 .subs a:hover { background: var(--reddit); color: #fff; }
+.subs a.itchchip:hover { background: var(--itch); }
 
 .allrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .allrow a { text-decoration: none; font-weight: 700; border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--card); box-shadow: var(--shadow-sm); }
@@ -298,7 +299,7 @@ footer p { max-width: 70ch; margin: 0 0 8px; }
       <h1 class="logo">Post Finder</h1>
       <span class="sticker" id="ready">Paid gigs only</span>
     </div>
-    <p class="tagline">Find <b>new posts from clients who want to pay</b> artists, animators, illustrators and web developers. Pick your gig, then click a search. Each one opens the newest posts on X, Reddit, Facebook or Bluesky.</p>
+    <p class="tagline">Find <b>new posts from clients who want to pay</b> artists, animators, illustrators and web developers. Pick your gig, then click a search. Each one opens the newest posts on X, Reddit, Facebook, Bluesky or itch.io.</p>
   </div>
 </header>
 
@@ -490,6 +491,7 @@ footer p { max-width: 70ch; margin: 0 0 8px; }
           <br>Type a community name in step 1 (spelling mistakes are OK, like <code>gameclassied</code>) to get clickable communities. Ones you click stay under your gigs.</li>
         <li><b>Facebook:</b> opens with “Recent posts” on. At the top of the Facebook card, <b>Search in</b> lets you pick a group, and then every keyword searches inside that group. “Open … newest posts” shows the group's latest posts. Groups you've joined work best.</li>
         <li><b>Bluesky:</b> no sign-in needed. Searches today's posts.</li>
+        <li><b>itch.io:</b> game developers post jobs on its “Help Wanted or Offered” forum. Searches show the newest posts first. Client posts say <b>[Paid]</b> or <b>LFS</b> (looking for someone); <b>LFP</b> and <b>[For Hire]</b> are other artists offering work, and <b>[RevShare]</b> / <b>[Unpaid]</b> pay nothing up front. No sign-in needed to read.</li>
       </ol>
     </div>
 
@@ -557,6 +559,7 @@ const ROLE = { illustration: "illustrator", illustrations: "illustrator", animat
 const PLAT = {
   x: { name: "X / Twitter", c: "x" }, reddit: { name: "Reddit", c: "reddit" },
   fb: { name: "Facebook", c: "fb" }, bsky: { name: "Bluesky", c: "bsky" },
+  itch: { name: "itch.io", c: "itch" },
 };
 
 // ================== helpers ==================
@@ -924,6 +927,8 @@ const URL_FOR = {
   // No extra words added: Facebook search gets worse with every word.
   fb: q => fbActive ? `${fbGroupUrl(fbActive)}search/?q=${enc(q)}` : `https://www.facebook.com/search/posts/?q=${enc(q)}&filters=${enc(FB_RECENT)}`,
   bsky: q => `https://bsky.app/search?q=${enc(q + dateTerms("bsky"))}`,
+  // itch.io: game devs post jobs in the "Help Wanted or Offered" forum. Client posts say [Paid] / LFS (looking for someone).
+  itch: q => `https://itch.io/community/search?category_id=10020&query=${enc(q)}&post_type=topic&query_format=words&sort=newest`,
 };
 const TEMPLATES = {
   x: r => [
@@ -955,6 +960,15 @@ const TEMPLATES = {
     { label: `looking to hire ${an(r)}`, q: `looking to hire ${an(r)}` },
     { label: `${r} needed`, q: `${r} needed` },
   ],
+  // itch.io: the gig's key word ("pixel artist" -> pixel) with the words client posts use.
+  itch: r => { const k = gigWords(r, {}); return [
+    { label: `[Paid] ${r} posts`, q: `paid ${k}` },
+    { label: `LFS (looking for someone) · ${r}`, q: `LFS ${k}` },
+    { label: `“${k} wanted”`, q: `${k} wanted` },
+    { label: `looking for ${an(r)}`, q: `looking for ${k}` },
+    { label: `seeking ${an(r)}`, q: `seeking ${k}` },
+    { label: `every “${k}” post, newest`, q: k },
+  ]; },
   // Bluesky: exact phrases in quotes work, "OR" doesn't, so one phrase per search.
   bsky: r => [
     { label: `“looking for ${an(r)}”`, q: `"looking for ${an(r)}"` },
@@ -980,6 +994,7 @@ const HINT = {
   reddit: () => "communities for your gigs",
   fb: () => fbActive ? "inside " + fbActive.name : "recent posts first",
   bsky: () => `newest · ${spanText()}`,
+  itch: () => "game devs hiring · newest first",
 };
 
 // ================== rendering ==================
@@ -1002,6 +1017,13 @@ function platformCard(p, items, opts = {}) {
   }
   if (opts.note) { const n = document.createElement("p"); n.className = "pnote"; n.textContent = opts.note; card.appendChild(n); }
   if (opts.groups) fbGroupBar(card, opts.groups);
+  if (opts.itch) {
+    const d = document.createElement("div"); d.className = "subs";
+    [["https://itch.io/board/10020/help-wanted-or-offered", "Help Wanted board · newest"],
+     ["https://itch.io/board/385449/help-wanted-offered", "Tabletop help wanted"],
+     ["https://itch.io/jobs", "itch.io job listings"]].forEach(([u, l]) => d.appendChild(link("itchchip", "itch", u, esc(l))));
+    card.appendChild(d);
+  }
   if (opts.subs) {
     const d = document.createElement("div"); d.className = "subs";
     // Each chip: that subreddit's newest posts with its client flair only.
@@ -1069,6 +1091,7 @@ function multiSearches(roles) {
     // Facebook and Bluesky can't search "this OR that", so one search per gig.
     fb: roles.slice(0, 10).flatMap(r => [{ label: `looking for ${an(r)}`, q: `looking for ${an(r)}` }, { label: `ISO ${r}`, q: `ISO ${r}` }]),
     bsky: roles.slice(0, 10).map(r => ({ label: `“looking for ${an(r)}”`, q: `"looking for ${an(r)}"` })),
+    itch: roles.slice(0, 10).map(r => ({ label: `[Paid] ${r} posts`, q: `paid ${gigWords(r, {})}` })),
     xNote: roles.length > xr.length ? `X searches use your first ${xr.length} gigs (${xr.join(", ")}): longer X searches stop working.` : "",
   };
 }
@@ -1447,7 +1470,7 @@ function renderFind() {
   if (roles.length === 1) {
     const r = roles[0];
     $("gigName").textContent = r;
-    S = { x: TEMPLATES.x(r), reddit: TEMPLATES.reddit(r), fb: TEMPLATES.fb(r), bsky: TEMPLATES.bsky(r), xNote: "" };
+    S = { x: TEMPLATES.x(r), reddit: TEMPLATES.reddit(r), fb: TEMPLATES.fb(r), bsky: TEMPLATES.bsky(r), itch: TEMPLATES.itch(r), xNote: "" };
   } else {
     $("gigName").textContent = roles.length === keywords.length ? `all ${roles.length} gigs` : `${roles.length} gigs`;
     S = multiSearches(roles);
@@ -1457,9 +1480,10 @@ function renderFind() {
     platformCard("reddit", S.reddit, { subs: subsForAll(roles), key: "r" + roles.join("|") }),
     ((fbActive = fbGroupsFor(roles).find(g => g.id === fbPick) || null), platformCard("fb", S.fb, { note: fbActive ? "Searches inside " + fbActive.name + ". Pick “All of Facebook” to search everywhere." : "Opens with “Recent posts” on. If Facebook shows old posts, tap “Recent posts” on the left.", key: "f" + roles.length, groups: roles })),
     platformCard("bsky", S.bsky, { key: "b" + roles.length }),
+    platformCard("itch", S.itch, { key: "i" + roles.length, itch: true, note: "Game devs post jobs on itch.io's “Help Wanted or Offered” forum. Client posts say [Paid] or LFS (looking for someone); LFP / [For Hire] are other artists." }),
     platformCard("x", CLEVER, { wide: true, key: "clever", title: "Sneaky client posts on X", hint: "clients who dodge bots and skip the word “hiring”" }),
   );
-  $("ready").textContent = `${S.x.length + S.reddit.length + S.fb.length + S.bsky.length + CLEVER.length} searches ready`;
+  $("ready").textContent = `${S.x.length + S.reddit.length + S.fb.length + S.bsky.length + S.itch.length + CLEVER.length} searches ready`;
 }
 
 function renderSettings() {
