@@ -243,6 +243,9 @@
         "text": "I'm looking for an artist"
       },
       {
+        "text": "I’m looking for artists to commission"
+      },
+      {
         "text": "looking to commission a new logo"
       },
       {
@@ -268,9 +271,6 @@
       },
       {
         "text": "please reply with your portfolio link"
-      },
-      {
-        "text": "I'm hiring a Comic Line Artist"
       },
       {
         "text": "does anyone know a pixel artist"
@@ -300,10 +300,24 @@
       },
       {
         "date": "2026-12-19",
+        "gig": "manga artist",
+        "platform": "bluesky",
+        "title": "Manga writer looking for an artist for Blood Rainn (paid, character art first, starts in the coming months)",
+        "url": "https://bsky.app/profile/soseigatana.bsky.social/post/3n52opk2j5k2e"
+      },
+      {
+        "date": "2026-12-19",
         "gig": "logo designer",
         "platform": "bluesky",
         "title": "Looking to commission a cartoon/comic style logo for an art business ($500-$600 budget)",
         "url": "https://bsky.app/profile/dynamo-deepblue.bsky.social/post/3n52gbjn34c2x"
+      },
+      {
+        "date": "2026-12-19",
+        "gig": "furry artist",
+        "platform": "bluesky",
+        "title": "Looking for artists to commission for my furry character (full reference coming soon)",
+        "url": "https://bsky.app/profile/nashclawz.bsky.social/post/3n526wyucgs2e"
       },
       {
         "date": "2026-12-19",
@@ -437,20 +451,6 @@
         "platform": "bluesky",
         "title": "2D artist wanted for Exogear, a Mega Man-style indie game (paid in USD, remote, up to 3 months)",
         "url": "https://bsky.app/profile/z3studio.bsky.social/post/3n4obbukefc2v"
-      },
-      {
-        "date": "2026-12-14",
-        "gig": "comic artist",
-        "platform": "bluesky",
-        "title": "Comic line artist urgently needed for a Kickstarter comic (paid, send portfolio by email)",
-        "url": "https://bsky.app/profile/papiwolves.bsky.social/post/3n4muvweaf226"
-      },
-      {
-        "date": "2026-12-14",
-        "gig": "3d environment artist",
-        "platform": "web",
-        "title": "Looking for environment artists for a UE5 animated horror series ($80-$300 per set)",
-        "url": "https://forums.unrealengine.com/t/paid-commission-looking-for-environment-artists-for-ue5-animated-series/2882063"
       }
     ],
     "roles": [
@@ -475,14 +475,14 @@
       {
         "count": 2,
         "count24": 0,
-        "name": "public artist",
-        "note": "2 paid posts this week (£9,000 and £9,300)"
+        "name": "furry artist",
+        "note": "2 client posts this week"
       },
       {
         "count": 2,
         "count24": 0,
-        "name": "comic artist",
-        "note": "2 paid posts this week"
+        "name": "public artist",
+        "note": "2 paid posts this week (£9,000 and £9,300)"
       },
       {
         "count": 1,
@@ -495,6 +495,12 @@
         "count24": 1,
         "name": "mascot artist",
         "note": "1 client post since yesterday (buying after Christmas)"
+      },
+      {
+        "count": 1,
+        "count24": 0,
+        "name": "manga artist",
+        "note": "1 paid post this week"
       },
       {
         "count": 1,
@@ -517,6 +523,12 @@
       {
         "count": 1,
         "count24": 0,
+        "name": "comic artist",
+        "note": "1 paid post this week"
+      },
+      {
+        "count": 1,
+        "count24": 0,
         "name": "pixel artist",
         "note": "1 client post this week"
       },
@@ -531,20 +543,8 @@
         "count24": 0,
         "name": "2d character artist",
         "note": "1 paid post this week"
-      },
-      {
-        "count": 1,
-        "count24": 0,
-        "name": "illustrator",
-        "note": "1 freelance post this week"
-      },
-      {
-        "count": 1,
-        "count24": 0,
-        "name": "2d game artist",
-        "note": "1 paid post this week"
       }
     ],
-    "updatedAt": "2026-12-21T22:55:00+05:00"
+    "updatedAt": "2026-12-21T23:30:00+05:00"
   }
 }
