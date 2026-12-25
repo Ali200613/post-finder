@@ -1096,7 +1096,7 @@ function multiSearches(roles) {
   };
 }
 
-// ---- which gigs clients posted about in the LAST 24 HOURS (from the hourly update) ----
+// ---- which gigs clients posted about in the LAST 24 HOURS (from the 5-hourly update) ----
 // Posts carry a day, not a time, so "last 24 hours" = posted today or yesterday.
 function recentPosts() {
   const y = new Date(); y.setDate(y.getDate() - 1);
@@ -1352,8 +1352,8 @@ function renderMySubs() {
 }
 
 // ---- trending gig on EACH site: count recent client posts per platform and gig ----
-const PLAT_OF = { reddit: "reddit", x: "x", twitter: "x", facebook: "fb", fb: "fb", bluesky: "bsky", bsky: "bsky" };
-// Which gig a post is about: its "gig" field from the hourly update, else the longest gig name in its title
+const PLAT_OF = { reddit: "reddit", x: "x", twitter: "x", facebook: "fb", fb: "fb", bluesky: "bsky", bsky: "bsky", itch: "itch", "itch.io": "itch" };
+// Which gig a post is about: its "gig" field from the 5-hourly update, else the longest gig name in its title
 // (so "pixel artist" wins over "artist").
 function gigOf(p) {
   if (p && typeof p.gig === "string" && p.gig.trim()) return p.gig.trim().toLowerCase();
@@ -1368,7 +1368,8 @@ function platSearch(plat, gig) {
 function renderPlatTrend(box) {
   box.innerHTML = "";
   if (!trending) return;
-  const all = (Array.isArray(trending.posts) ? trending.posts : []).filter(p => p && PLAT_OF[String(p.platform || "").toLowerCase()]);
+  const wk = new Date(); wk.setDate(wk.getDate() - 7);
+  const all = (Array.isArray(trending.posts) ? trending.posts : []).filter(p => p && PLAT_OF[String(p.platform || "").toLowerCase()] && !(typeof p.date === "string" && p.date < ymd(wk)));
   let posts = recentPosts().filter(p => PLAT_OF[String(p.platform || "").toLowerCase()]), span = "last 24 hours";
   if (!posts.length && all.length) { posts = all; span = "this week (nothing in the last 24 hours yet)"; }
   const by = {};
@@ -1379,12 +1380,12 @@ function renderPlatTrend(box) {
   });
   const note = document.createElement("span"); note.className = "note";
   if (!Object.keys(by).length) {
-    note.textContent = "No client posts from X, Reddit, Facebook or Bluesky in the last 24 hours yet. The hourly update fills this in.";
+    note.textContent = "No client posts found in the last 24 hours yet. This updates every 5 hours.";
     box.appendChild(note); return;
   }
   note.textContent = "Trending on each site · " + span + ":";
   box.appendChild(note);
-  ["x", "reddit", "fb", "bsky"].forEach(plat => {
+  ["x", "reddit", "fb", "bsky", "itch"].forEach(plat => {
     if (!by[plat]) return;
     const row = document.createElement("div"); row.className = "prow";
     row.style.setProperty("--c", `var(--${PLAT[plat].c})`);
@@ -1402,8 +1403,8 @@ function hotMap() {
   (trending && Array.isArray(trending.roles) ? trending.roles : []).forEach(r => {
     if (!r || typeof r.name !== "string") return;
     const name = r.name.toLowerCase();
-    // count24 from the hourly update if it has it; otherwise count recent posts whose title names the gig.
-    const n = Number.isFinite(r.count24) ? r.count24
+    // Counted from the posts and today's date, so it stays right even if the last update is old.
+    const n = recent.some(p => p.gig) ? recent.filter(p => gigOf(p) === name).length
       : recent.filter(p => String(p.title || "").toLowerCase().includes(name)).length;
     m.set(name, n || 0);
   });
@@ -1443,7 +1444,7 @@ function renderFind() {
   const hot = [...hotMap()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
   if (trending) {
     const lab = document.createElement("span"); lab.className = "aclab";
-    lab.textContent = hot.length ? "2+ client posts in the last 24 hours:" : "No gig has 2+ client posts in the last 24 hours yet. The hourly update fills this in.";
+    lab.textContent = hot.length ? "2+ client posts in the last 24 hours:" : "No gig has 2+ client posts in the last 24 hours yet. This updates every 5 hours.";
     hr.appendChild(lab);
     hot.forEach(([name, n]) => {
       const b = document.createElement("button"); b.type = "button";
@@ -1512,7 +1513,7 @@ function renderSettings() {
   });
 }
 
-// ---- trending + market (filled by the hourly update) ----
+// ---- trending + market (filled by the 5-hourly update) ----
 let trending = null, market = null;
 function renderTrending() {
   if (!trending) return;
@@ -1544,8 +1545,10 @@ function renderTrending() {
   });
   if (!ph.children.length) ph.innerHTML = `<tr><td class="empty">None in this update.</td></tr>`;
   const posts = $("trPosts"); posts.innerHTML = "";
-  const PC = { reddit: "reddit", x: "x", twitter: "x", facebook: "fb", fb: "fb", bluesky: "bsky", bsky: "bsky" };
-  (Array.isArray(t.posts) ? t.posts : []).slice(0, 25).forEach(p => {
+  const PC = { reddit: "reddit", x: "x", twitter: "x", facebook: "fb", fb: "fb", bluesky: "bsky", bsky: "bsky", itch: "itch", "itch.io": "itch" };
+  // Never show posts older than 7 days, even if the computer that updates this was off.
+  const wk = new Date(); wk.setDate(wk.getDate() - 7); const oldest = ymd(wk);
+  (Array.isArray(t.posts) ? t.posts : []).filter(p => p && !(typeof p.date === "string" && p.date < oldest)).slice(0, 25).forEach(p => {
     const url = p && safeUrl(p.url);
     if (!url || typeof p.title !== "string") return;
     const plat = String(p.platform || "web").toLowerCase();
@@ -1695,7 +1698,7 @@ function applyData(d) {
 let builtIn = null;
 try { builtIn = JSON.parse($("site-data").textContent); } catch {}
 applyData(builtIn);
-// On the website: newer data.json, written by the hourly update.
+// On the website: newer data.json, written by the 5-hourly update.
 fetch("data.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => { if (d) applyData(d); }).catch(() => {});
 // On claude.ai: the live database.
 (async () => {
