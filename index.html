@@ -227,6 +227,9 @@ ul.posts li { display: flex; gap: 12px; align-items: baseline; padding: 11px 0; 
 ul.posts li:first-child { border-top: 0; }
 ul.posts a { flex: 1; text-decoration: none; font-weight: 700; }
 ul.posts a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+ul.posts .ptext { flex: 1; min-width: 0; }
+ul.posts a.who { font: 400 13px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+ul.posts .by { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
 .badge { font: 700 11px/1 var(--mono); text-transform: uppercase; color: var(--c); min-width: 62px; }
 .date { font: 400 12px/1 var(--mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .empty { color: var(--muted); font-style: italic; }
@@ -1515,6 +1518,17 @@ function renderSettings() {
 
 // ---- trending + market (filled by the 5-hourly update) ----
 let trending = null, market = null;
+// Who wrote the post: its "client" field, else the username inside a Bluesky or X link. Links to their public profile.
+function clientOf(p) {
+  const site = PLAT_OF[String(p.platform || "").toLowerCase()];
+  let full = typeof p.client === "string" ? p.client.trim().replace(/^(@|u\/)/, "") : "";
+  if (!full) { const m = /^https:\/\/(?:bsky\.app\/profile|(?:x|twitter)\.com)\/([^/?#]+)\/(?:post|status)\//.exec(String(p.url || "")); full = m ? m[1] : ""; }
+  if (!full || full.startsWith("did:")) return null;
+  const base = { bsky: "https://bsky.app/profile/", x: "https://x.com/", reddit: "https://www.reddit.com/user/", itch: "https://itch.io/profile/" }[site];
+  // Shorter to read: "name.bsky.social" -> "name"; accounts bridged from Mastodon keep only their name.
+  const name = full.replace(/\.bsky\.social$/, "").replace(/^([^.]+)\..*\.ap\.brid\.gy$/, "$1");
+  return { name, full, url: base && /^[\w.-]+$/.test(full) ? base + full : null };
+}
 function renderTrending() {
   if (!trending) return;
   const t = trending;
@@ -1555,7 +1569,15 @@ function renderTrending() {
     const li = document.createElement("li");
     li.innerHTML = `<span class="badge" style="--c:var(--${PC[plat] || "muted"})">${esc(plat)}</span>`;
     const a = document.createElement("a"); a.href = url; a.target = targetFor(PC[plat] || "web"); a.textContent = p.title;
-    li.appendChild(a);
+    const txt = document.createElement("div"); txt.className = "ptext"; txt.appendChild(a);
+    const who = clientOf(p);
+    if (who) {
+      const by = document.createElement("span"); by.className = "by"; by.append("by ");
+      const w = document.createElement(who.url ? "a" : "span"); w.className = "who"; w.textContent = "@" + who.name; w.title = who.full;
+      if (who.url) { w.href = who.url; w.target = targetFor(PC[plat] || "web"); }
+      by.appendChild(w); txt.appendChild(by);
+    }
+    li.appendChild(txt);
     if (typeof p.date === "string") { const s = document.createElement("span"); s.className = "date"; s.textContent = p.date; li.appendChild(s); }
     posts.appendChild(li);
   });
