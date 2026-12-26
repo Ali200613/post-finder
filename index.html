@@ -155,12 +155,12 @@ input[type=text], input[type=date] {
 }
 input[type=text] { flex: 1; }
 .btn {
-  font: 700 15px/1 var(--body); color: var(--ink); background: var(--sun);
+  font: 700 15px/1 var(--body); color: #18171c; background: var(--sun);
   border: 2px solid var(--line); border-radius: 12px; padding: 11px 14px; cursor: pointer; box-shadow: var(--shadow-sm);
   transition: transform .08s, box-shadow .08s;
 }
 .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--line); }
-.btn.ghost { background: transparent; box-shadow: none; }
+.btn.ghost { color: var(--ink); background: transparent; box-shadow: none; }
 
 /* controls bar */
 .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin: 4px 0 0; }
@@ -196,6 +196,27 @@ a.search:hover { background: color-mix(in srgb, var(--c) 12%, var(--card)); }
 a.search:hover::after { transform: translate(2px, -2px); }
 .more { margin: 0 12px 12px; font: 700 14px var(--body); background: none; border: 0; color: var(--c); cursor: pointer; text-align: left; padding: 6px 0; }
 .pnote { margin: 0 16px 14px; font-size: 13px; color: var(--muted); }
+.editbtn { font: 700 13px/1 var(--body); color: var(--ink); background: transparent; border: 2px solid var(--line); border-radius: 999px; padding: 6px 10px; cursor: pointer; white-space: nowrap; }
+.editbtn:hover, .editbtn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.pcard.editing { grid-column: 1 / -1; }
+.ebox { padding: 14px 16px 16px; display: grid; gap: 10px; }
+.ebox .label { margin: 8px 0 0; }
+.escope { font-size: 14px; } .escope select { font: 700 14px var(--body); color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 6px 8px; margin-left: 4px; max-width: 100%; }
+.elist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.elist li { display: flex; align-items: center; gap: 4px; border: 1.5px solid var(--line); border-radius: 10px; padding: 3px 4px 3px 10px; }
+.elist li.own { border-color: var(--c); } .elist li.empty { border: 0; }
+.ename { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; font-size: 14px; }
+.eb, .echip .del { flex: none; min-width: 32px; min-height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 17px; cursor: pointer; }
+.eb:hover { background: var(--soft); color: var(--ink); } .eb.del:hover, .echip .del:hover { background: var(--pink); color: #fff; }
+.eform { display: flex; flex-wrap: wrap; gap: 8px; } .eform input { flex: 1 1 220px; }
+.etip { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.echips { display: flex; flex-wrap: wrap; gap: 6px; } .echips:empty { display: none; }
+.echip { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding-left: 10px; max-width: 100%; }
+.echip .enm { font: 400 13px/1.2 var(--mono); color: var(--ink); background: none; border: 0; padding: 6px 0; overflow-wrap: anywhere; text-align: left; } button.enm { cursor: pointer; } button.enm:hover { text-decoration: underline; }
+.echip .del { border-radius: 999px; }
+.eback { font: 400 13px/1.2 var(--mono); color: var(--ink); background: transparent; border: 1.5px dashed var(--line); border-radius: 999px; padding: 7px 10px; cursor: pointer; text-align: left; }
+.eback:hover { border-style: solid; background: var(--soft); }
+.efoot { margin-top: 6px; }
 .subs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 14px; }
 .subs a { font: 400 13px/1 var(--mono); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 9px; }
 .subs a:hover { background: var(--reddit); color: #fff; }
@@ -270,7 +291,7 @@ ul.tips { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .subwrap { display: inline-flex; align-items: center; }
 .subx { border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
 .subx:hover { color: var(--pink); }
-.fbbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 12px 10px; }
+.fbbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 12px 12px 6px; }
 .fbpick { font: 700 13px/1 var(--body); color: var(--ink); background: transparent; border: 2px solid var(--line); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
 .fbpick[aria-pressed="true"] { background: var(--fb, #1877f2); border-color: var(--fb, #1877f2); color: #fff; }
 .fbbar a.fbnew, .fbbar a.fbadd { font-size: 13px; color: var(--ink); font-weight: 700; }
@@ -287,6 +308,7 @@ footer p { max-width: 70ch; margin: 0 0 8px; }
   body { font-size: 16px; }
   .panel, .niche { padding: 16px; }
   .phead .hint { display: none; }
+  .editbtn { margin-left: auto; }
   table.phr td { display: block; padding: 4px 0; border: 0; }
   table.phr tr { display: block; padding: 10px 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
   .pills { justify-content: flex-start; }
@@ -465,7 +487,7 @@ footer p { max-width: 70ch; margin: 0 0 8px; }
     </div>
     <div class="panel">
       <h2 class="step-title">Reset</h2>
-      <p class="sub">Go back to the starting gigs and settings on this browser.</p>
+      <p class="sub">Go back to the starting gigs and settings on this browser. This also deletes keywords you added with Edit and brings back everything you removed.</p>
       <button class="btn ghost" type="button" id="reset">Reset everything</button>
     </div>
   </section>
@@ -495,6 +517,17 @@ footer p { max-width: 70ch; margin: 0 0 8px; }
         <li><b>Facebook:</b> opens with “Recent posts” on. At the top of the Facebook card, <b>Search in</b> lets you pick a group, and then every keyword searches inside that group. “Open … newest posts” shows the group's latest posts. Groups you've joined work best.</li>
         <li><b>Bluesky:</b> no sign-in needed. Searches today's posts.</li>
         <li><b>itch.io:</b> game developers post jobs on its “Help Wanted or Offered” forum. Searches show the newest posts first. Client posts say <b>[Paid]</b> or <b>LFS</b> (looking for someone); <b>LFP</b> and <b>[For Hire]</b> are other artists offering work, and <b>[RevShare]</b> / <b>[Unpaid]</b> pay nothing up front. No sign-in needed to read.</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h2 class="step-title">Edit any site: add or remove keywords, communities and groups</h2>
+      <ol class="steps">
+        <li>On “Find clients”, click <b>✎ Edit</b> on a site's card (X, Reddit, Facebook, Bluesky or itch.io).</li>
+        <li><b>Add:</b> type a keyword and click Add. On Reddit you can also add communities with their client flair, and on Facebook your groups. On X you can paste a link to an X community.</li>
+        <li><b>Change:</b> click <b>✎</b> next to a keyword. On Reddit, click a community to change its flair.</li>
+        <li><b>Remove:</b> click <b>×</b>. Nothing is lost: removed things are listed below, and <b>↩</b> brings them back.</li>
+        <li><b>“Changes are for”</b> lets you choose all your gigs, or only the gig you picked. Click <b>✓ Done</b> when you finish.</li>
       </ol>
     </div>
 
@@ -892,12 +925,52 @@ const REDDIT_SUBS = [
 ];
 // ---- Reddit communities you added yourself ----
 // pf.mysubs = { s: name, f: the client flair you typed ("" = search the word "hiring"), gigs: [] = all your gigs }
+// ---- Your own changes to every site's card (the Edit button). Saved in this browser.
+// pf.edits = { <site>: { add: [keywords you added], hide: [things you removed] } }, site = x, reddit, fb, bsky, itch;
+// "subs" and "groups" hold removed Reddit communities and Facebook groups. gigs: [] = for all your gigs.
+let edits = store.get("pf.edits", {});
+if (!edits || typeof edits !== "object" || Array.isArray(edits)) edits = {};
+function editsOf(p) {
+  const e = edits[p] && typeof edits[p] === "object" ? edits[p] : (edits[p] = {});
+  if (!Array.isArray(e.add)) e.add = [];
+  if (!Array.isArray(e.hide)) e.hide = [];
+  return e;
+}
+const lowGigs = list => list.map(g => String(g).toLowerCase());
+const hideOf = (p, k) => editsOf(p).hide.find(h => h.k === k);
+const isHidden = (p, k, roles) => { const h = hideOf(p, k); return !!h && (!h.gigs.length || lowGigs(roles).every(r => h.gigs.includes(r))); };
+function hideThing(p, k, label, gigs) {
+  const old = hideOf(p, k), e = editsOf(p);
+  const g = !gigs.length || (old && !old.gigs.length) ? [] : [...new Set([...(old ? old.gigs : []), ...lowGigs(gigs)])];
+  e.hide = e.hide.filter(h => h.k !== k).concat({ k, label, gigs: g });
+}
+// Bring something back: for the gigs on screen, or everywhere when it was removed for all gigs.
+function unhideThing(p, k, roles) {
+  const h = hideOf(p, k), e = editsOf(p); if (!h) return;
+  const left = roles && h.gigs.length ? h.gigs.filter(g => !lowGigs(roles).includes(g)) : [];
+  e.hide = e.hide.filter(x => x.k !== k); if (left.length) e.hide.push({ ...h, gigs: left });
+}
+function saveEdits() { store.set("pf.edits", edits); SUBS = buildSubs(); }
 let mySubs = store.get("pf.mysubs", []);
 function buildSubs() {
-  const mine = mySubs.map(m => ({ s: m.s, f: m.f || undefined, w: m.f ? "" : (m.w != null ? m.w : "hiring"), mine: true,
-    fits: m.gigs && m.gigs.length ? { test: r => m.gigs.some(g => g.toLowerCase() === String(r).toLowerCase()) } : /./ }));
-  const have = new Set(mine.map(x => x.s.toLowerCase()));
-  return [...mine, ...REDDIT_SUBS.filter(x => !have.has(x.s.toLowerCase()))];
+  const known = new Map(REDDIT_SUBS.map(x => [x.s.toLowerCase(), x]));
+  const mine = mySubs.map(m => {
+    const base = m.base && known.get(m.s.toLowerCase());   // you changed a built-in community's flair: it keeps its gigs
+    return { s: m.s, f: m.f || undefined, w: m.f ? "" : (m.w != null ? m.w : "hiring"), mine: true,
+      fits: base ? base.fits : m.gigs && m.gigs.length ? { test: r => m.gigs.some(g => g.toLowerCase() === String(r).toLowerCase()) } : /./ };
+  });
+  // A built-in community you added for some gigs only stays as it was for the others.
+  const rest = REDDIT_SUBS.map(x => {
+    const m = mine.find(y => y.s.toLowerCase() === x.s.toLowerCase()); if (!m) return x;
+    const own = mySubs.find(y => y.s.toLowerCase() === x.s.toLowerCase());
+    return own.base || !(own.gigs && own.gigs.length) ? null : { ...x, fits: { test: r => !m.fits.test(r) && x.fits.test(r) } };
+  }).filter(Boolean);
+  // Communities you removed with the Edit button (everywhere, or for some gigs).
+  return [...mine, ...rest].map(x => {
+    const h = hideOf("subs", x.s.toLowerCase());
+    if (!h) return x;
+    return h.gigs.length ? { ...x, fits: { test: r => !h.gigs.includes(String(r).toLowerCase()) && x.fits.test(r) } } : null;
+  }).filter(Boolean);
 }
 let SUBS = buildSubs();
 // A gig's communities: the ones it fits, niche first (list order). A character/concept/game designer is art, not graphic design.
@@ -1004,17 +1077,25 @@ const HINT = {
 const VISIBLE = 5;
 const openMore = new Set();
 function platformCard(p, items, opts = {}) {
-  const card = document.createElement("article");
-  card.className = "pcard" + (opts.wide ? " wide" : "");
+  const card = document.createElement("article"), roles = opts.roles || [], cid = opts.wide ? "clever" : p, on = editing === cid;
+  card.className = "pcard" + (opts.wide ? " wide" : "") + (on ? " editing" : "");
   card.style.setProperty("--c", `var(--${PLAT[p].c})`);
-  card.innerHTML = `<div class="phead"><span class="pdot"></span><h3>${esc(opts.title || PLAT[p].name)}</h3><span class="hint">${esc(opts.hint || HINT[p]())}</span></div><ul class="plinks"></ul>`;
+  card.innerHTML = `<div class="phead"><span class="pdot"></span><h3>${esc(opts.title || PLAT[p].name)}</h3><span class="hint">${esc(opts.hint || HINT[p]())}</span>` +
+    `<button type="button" class="editbtn" aria-pressed="${on}" aria-label="${on ? "Finish editing" : "Edit"} ${esc(opts.title || PLAT[p].name)}">${on ? "✓ Done" : "✎ Edit"}</button></div><ul class="plinks"></ul>`;
+  card.querySelector(".editbtn").onclick = () => { editing = on ? "" : cid; editRow = null; draft = {}; renderFind(); };
+  // Your own keywords first, then the built-in ones you didn't remove.
+  const all = [...(opts.wide ? [] : customItems(p, roles)), ...items.map(t => ({ ...t, k: shapeOf(t, roles, opts.wide) }))];
+  const kept = all.filter(t => !isHidden(p, t.k, roles));
+  card.n = kept.length;
+  if (on) { editCard(card, p, cid, roles, all, opts); return card; }
   const ul = card.querySelector("ul");
   const key = opts.key || p;
-  const vis = opts.wide || openMore.has(key) ? items : items.slice(0, VISIBLE);
-  vis.forEach(t => { const li = document.createElement("li"); li.appendChild(link("search", p, URL_FOR[p](t.q, t.opt), esc(t.label))); ul.appendChild(li); });
-  if (!opts.wide && items.length > VISIBLE) {
+  const vis = opts.wide || openMore.has(key) ? kept : kept.slice(0, VISIBLE);
+  vis.forEach(t => { const li = document.createElement("li"); li.appendChild(link("search", p, t.url || URL_FOR[p](t.q, t.opt), esc(t.label))); ul.appendChild(li); });
+  if (!kept.length) ul.innerHTML = `<li class="empty" style="padding:10px">You removed all searches here. Click Edit to bring them back or add your own.</li>`;
+  if (!opts.wide && kept.length > VISIBLE) {
     const b = document.createElement("button"); b.type = "button"; b.className = "more";
-    b.textContent = openMore.has(key) ? "Show fewer" : `Show ${items.length - VISIBLE} more searches`;
+    b.textContent = openMore.has(key) ? "Show fewer" : `Show ${kept.length - VISIBLE} more searches`;
     b.onclick = () => { openMore.has(key) ? openMore.delete(key) : openMore.add(key); renderFind(); };
     card.appendChild(b);
   }
@@ -1030,16 +1111,190 @@ function platformCard(p, items, opts = {}) {
   if (opts.subs) {
     const d = document.createElement("div"); d.className = "subs";
     // Each chip: that subreddit's newest posts with its client flair only.
-    opts.subs.forEach(x => d.appendChild(link("", "reddit", subUrl(x, ""), `r/${x.s} · ${tagOf(x)}`)));
+    opts.subs.forEach(x => d.appendChild(link("", "reddit", subUrl(x, ""), `r/${esc(x.s)} · ${esc(tagOf(x))}`)));
     const lab = document.createElement("p"); lab.className = "pnote"; lab.style.margin = "0 0 8px";
     lab.textContent = "All client posts in the communities for your gigs:";
     card.appendChild(lab); card.appendChild(d);
-    const more = document.createElement("a"); more.href = "#settings"; more.className = "pnote"; more.style.cssText = "display:block;margin:0 12px 14px";
-    more.textContent = "+ Add another Reddit community";
-    more.onclick = e => { e.preventDefault(); show("settings"); try { history.replaceState(null, "", "#settings"); } catch {} $("rsubs").scrollIntoView({ block: "start" }); };
+    const more = document.createElement("button"); more.type = "button"; more.className = "more";
+    more.textContent = "+ Add or remove communities";
+    more.onclick = () => { editing = "reddit"; editRow = null; draft = {}; renderFind(); };
     card.appendChild(more);
   }
   return card;
+}
+
+// ================== Edit mode: add, change or remove keywords, communities and groups on every site ==================
+let editing = "";        // which card is open for editing: x, reddit, fb, bsky, itch, clever
+let editRow = null;      // the keyword / community being changed
+let editScope = "all";   // "all" = all my gigs, "these" = only the gigs picked in step 1
+let draft = {};          // half-typed text, kept if the page redraws
+const oneSub = t => t.opt && !Array.isArray(t.opt);
+// A built-in search's name without the gig in it, so removing "looking for an artist" for all gigs
+// also removes "looking for an animator".
+function shapeOf(t, roles, clever) {
+  if (clever) return "clever|" + t.label;
+  let s = t.label;
+  [...roles].sort((a, b) => b.length - a.length).forEach(r => {
+    s = s.split(an(r)).join("{a}").split(r).join("{g}").split("“" + gigWords(r, {})).join("“{g}");
+  });
+  return s;
+}
+const fillGig = (q, r) => q.split("{a}").join(an(r)).split("{g}").join(r).split("{k}").join(gigWords(r, {}));
+const toGig = (p, q, r) => p === "itch" ? q.split(gigWords(r, {})).join("{k}") : q.split(an(r)).join("{a}").split(r).join("{g}");
+const short = s => s.length > 90 ? s.slice(0, 88) + "…" : s;
+function customItems(p, roles) {
+  const opt = p === "reddit" ? subsForAll(roles).slice(0, 50) : undefined;
+  return editsOf(p).add.filter(c => c && typeof c.q === "string" && (!c.gigs || !c.gigs.length || lowGigs(roles).some(r => c.gigs.includes(r)))).flatMap(c => {
+    if (c.url) { const u = safeUrl(c.url); return u ? [{ label: c.q || u, q: c.q, url: u, k: "c|" + c.id, custom: c }] : []; }
+    const rs = /\{[agk]\}/.test(c.q) ? roles.slice(0, 10) : [""];
+    return rs.map(r => { const q = r ? fillGig(c.q, r) : c.q;
+      // X: brackets around "this OR that", so the hidden filters count for both halves.
+      const sent = p === "x" && /\bOR\b/.test(q.replace(/\([^()]*\)/g, "")) ? `(${q})` : q;
+      return { label: short(q), q: sent, raw: q, opt, k: "c|" + c.id, custom: c }; });
+  });
+}
+const KW_TIP = {
+  x: ["\"looking for a vtuber artist\"", "Words in quotes must match exactly. OR finds either one: (logo OR banner) need. You can also paste a link to an X community or list, with a name in front: Art jobs https://x.com/i/communities/123"],
+  reddit: ["\"need an artist\" budget", "Searches these words in all the communities below."],
+  fb: ["looking for a book illustrator", "Short, simple words work best on Facebook. You can also paste a Facebook link."],
+  bsky: ["\"looking for an emote artist\"", "Words in quotes must match exactly. OR doesn't work on Bluesky, so add one search for each wording."],
+  itch: ["paid sprite", "Searches itch.io's Help Wanted forum. One or two words work best."],
+};
+function editCard(card, p, cid, roles, all, opts) {
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === "button") e.type = "button"; return e; };
+  const scopeGigs = () => editScope === "these" ? lowGigs(roles) : [];
+  const done = (msg, focus) => { saveEdits(); renderFind(); toast(msg); const f = focus && document.querySelector(".pcard.editing " + focus); if (f) f.focus(); };
+  const box = mk("div", "ebox"); card.querySelector("ul").replaceWith(box);
+  const remember = (inp, key) => { inp.value = draft[key] || ""; inp.addEventListener("input", () => { draft[key] = inp.value; }); };
+  const head = t => box.appendChild(mk("span", "label", t));
+  const removed = (site, title, list) => {
+    if (!list.length) return;
+    head(title); const row = mk("div", "echips");
+    list.forEach(h => { const b = mk("button", "eback", "↩ " + h.label); b.title = "Bring it back"; b.onclick = () => { unhideThing(site, h.k, roles); done(`Brought back “${h.label}”`); }; row.appendChild(b); });
+    box.appendChild(row);
+  };
+  // Which gigs the changes are for
+  const sc = mk("label", "escope", "Changes are for: "), sel = mk("select");
+  [["all", "all my gigs"], ["these", roles.length === 1 ? "only " + roles[0] : `only these ${roles.length} gigs`]].forEach(([v, t]) => { const o = mk("option", "", t); o.value = v; sel.appendChild(o); });
+  sel.value = editScope; sel.onchange = () => { editScope = sel.value; }; sc.appendChild(sel); box.appendChild(sc);
+
+  // ---- keywords ----
+  head(opts.wide ? "Searches" : "Keywords");
+  const list = mk("ul", "elist"), seen = new Set(), rows = all.filter(t => !oneSub(t) && !isHidden(p, t.k, roles));
+  rows.forEach(t => {
+    if (!t.custom && seen.has(t.k)) return; seen.add(t.k);
+    const li = mk("li", t.custom ? "own" : ""), name = mk("span", "ename", t.label); li.appendChild(name);
+    if (!opts.wide) {
+      const e = mk("button", "eb", "✎"); e.title = "Change"; e.setAttribute("aria-label", "Change " + t.label);
+      e.onclick = () => { editRow = { t: { k: t.k, label: t.label, custom: t.custom } }; draft.kw = t.url ? (t.q ? t.q + " " : "") + t.url : t.raw || t.q; renderFind(); const f = document.querySelector(".pcard.editing .kwin"); if (f) { f.focus(); f.scrollIntoView({ block: "nearest" }); } };
+      li.appendChild(e);
+    }
+    const x = mk("button", "eb del", "×"); x.title = "Remove"; x.setAttribute("aria-label", "Remove " + t.label);
+    x.onclick = () => { hideThing(p, t.k, t.label, scopeGigs()); if (editRow && editRow.t && editRow.t.k === t.k) { editRow = null; draft.kw = ""; } done(`Removed “${t.label}”. You can bring it back below.`); };
+    li.appendChild(x); list.appendChild(li);
+  });
+  if (!list.children.length) list.appendChild(mk("li", "empty", "None left."));
+  box.appendChild(list);
+  if (!opts.wide) {
+    const f = mk("form", "eform"), inp = mk("input", "kwin"), add = mk("button", "btn small", editRow && editRow.t ? "Save" : "Add");
+    inp.type = "text"; inp.maxLength = 400; inp.placeholder = "Add a keyword, like " + KW_TIP[p][0]; inp.setAttribute("aria-label", "Keyword for " + PLAT[p].name); remember(inp, "kw"); add.type = "submit";
+    f.append(inp, add);
+    if (editRow && editRow.t) { const c = mk("button", "btn ghost small", "Cancel"); c.onclick = () => { editRow = null; draft.kw = ""; renderFind(); }; f.appendChild(c); }
+    f.onsubmit = ev => {
+      ev.preventDefault();
+      const text = inp.value.trim().replace(/[“”]/g, '"').replace(/\s+/g, " "); if (!text) return;
+      const m = /^(.*?)\s*[|:–-]?\s*(https:\/\/\S+)$/.exec(text), url = m ? safeUrl(m[2]) : null;
+      if (/https?:\/\//.test(text) && !url) return toast("That link doesn't look right. It must start with https://");
+      const old = editRow && editRow.t, e = editsOf(p), gigs = scopeGigs();
+      let q = url ? (m[1] || url.replace(/^https:\/\/(www\.)?/, "")) : text;
+      // Changing a built-in search for all gigs: "looking for an artist" stays "looking for an animator" for your animator gig.
+      if (old && !url && !gigs.length && roles.length === 1 && (!old.custom || /\{[agk]\}/.test(old.custom.q))) q = toGig(p, q, roles[0]);
+      const same = e.add.find(c => c.q === q && (c.url || null) === url && !(old && old.custom && old.custom.id === c.id));
+      if (same && !isHidden(p, "c|" + same.id, roles) && customItems(p, roles).some(c => c.custom.id === same.id)) return toast("You already have that one.");
+      if (same) { unhideThing(p, "c|" + same.id); if (same.gigs && same.gigs.length) same.gigs = gigs.length ? [...new Set([...same.gigs, ...gigs])] : []; }
+      if (old && old.custom && !same) { const c = e.add.find(c => c.id === old.custom.id); if (c) { c.q = q; if (url) c.url = url; else delete c.url; c.gigs = gigs; } }
+      else {
+        if (!same) e.add.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), q, ...(url ? { url } : {}), gigs });
+        if (old) hideThing(p, old.k, old.label, gigs);
+      }
+      editRow = null; draft.kw = ""; done(old ? "Saved your change" : `Added “${short(url ? q : text)}”`, ".kwin");
+    };
+    box.appendChild(f); box.appendChild(mk("p", "etip", KW_TIP[p][1]));
+  }
+  removed(p, "Removed keywords", editsOf(p).hide.filter(h => isHidden(p, h.k, roles) && h.k.startsWith("clever|") === !!opts.wide));
+
+  // ---- Reddit communities ----
+  if (p === "reddit") {
+    head("Communities"); const chips = mk("div", "echips");
+    subsForAll(roles).forEach(x => {
+      const w = mk("span", "echip"), e = mk("button", "enm", `r/${x.s} · ${tagOf(x)}`); e.title = "Change its client flair";
+      e.onclick = () => { editRow = { sub: x.s, tag: tagOf(x) }; draft.sub = "r/" + x.s; draft.flair = x.f || ""; renderFind(); const f = document.querySelector(".pcard.editing .flin"); if (f) f.focus(); };
+      const d = mk("button", "del", "×"); d.setAttribute("aria-label", "Remove r/" + x.s);
+      d.onclick = () => { hideThing("subs", x.s.toLowerCase(), "r/" + x.s, scopeGigs()); done(`Removed r/${x.s}. You can bring it back below.`); };
+      w.append(e, d); chips.appendChild(w);
+    });
+    if (!chips.children.length) chips.appendChild(mk("span", "empty", "None left."));
+    box.appendChild(chips);
+    const f = mk("form", "eform"), nm = mk("input", "subin"), fl = mk("input", "flin"), add = mk("button", "btn small", editRow && editRow.sub ? "Save" : "Add"), sug = mk("div", "echips esug");
+    nm.type = fl.type = "text"; add.type = "submit"; nm.placeholder = "Add a community, like r/HungryArtists"; fl.placeholder = editRow && editRow.sub ? "Its client flair (now " + editRow.tag + ")" : "Client flair, like Hiring (optional)";
+    nm.setAttribute("aria-label", "Community name"); fl.setAttribute("aria-label", "Client flair"); nm.autocomplete = fl.autocomplete = "off"; remember(nm, "sub"); remember(fl, "flair");
+    const suggest = () => {
+      sug.innerHTML = ""; if (editRow && editRow.sub || nm.value.trim().length < 2) return;
+      const shown = new Set(subsForAll(roles).map(x => x.s.toLowerCase()));
+      matchSubs(nm.value.trim(), REDDIT_SUBS).list.filter(x => !shown.has(x.s.toLowerCase())).slice(0, 10).forEach(x => { const b = mk("button", "eback", `+ r/${x.s} · ${tagOf(x)}`); b.onclick = () => addCommunity(x.s, ""); sug.appendChild(b); });
+    };
+    const addCommunity = (name, flair) => {
+      const low = name.toLowerCase(), known = REDDIT_SUBS.find(x => x.s.toLowerCase() === low), gigs = scopeGigs(), mine = mySubs.find(m => m.s.toLowerCase() === low), wasEdit = !!(editRow && editRow.sub);
+      if (!wasEdit && !flair && subsForAll(roles).some(x => x.s.toLowerCase() === low)) return toast(`r/${name} is already there.`);
+      unhideThing("subs", low);
+      const fits = known && roles.some(r => known.fits.test(r));
+      if (wasEdit || flair || !(known && fits && !mine)) {
+        const keepGigs = mine && mine.gigs && mine.gigs.length && gigs.length ? [...new Set([...mine.gigs, ...gigs])] : gigs;
+        const tag = flair ? { f: flair, w: "" } : known ? { f: known.f || "", w: known.f ? "" : known.w } : { f: "", w: "hiring" };
+        mySubs = mySubs.filter(m => m.s.toLowerCase() !== low).concat({ s: known ? known.s : name, ...tag, gigs: keepGigs, ...(fits && !keepGigs.length ? { base: true } : {}) });
+        store.set("pf.mysubs", mySubs);
+      }
+      editRow = null; draft.sub = draft.flair = ""; saveEdits(); renderAll(); toast(wasEdit ? `Saved r/${name}` : `Added r/${name}`);
+    };
+    nm.addEventListener("input", suggest);
+    f.append(nm, fl, add);
+    if (editRow && editRow.sub) { const c = mk("button", "btn ghost small", "Cancel"); c.onclick = () => { editRow = null; draft.sub = draft.flair = ""; renderFind(); }; f.appendChild(c); }
+    f.onsubmit = ev => {
+      ev.preventDefault(); const name = subName(nm.value);
+      if (!SUB_OK.test(name)) return toast("Type the community's name, like r/HungryArtists");
+      addCommunity(name, fl.value.trim().replace(/^["“”']+|["“”']+$/g, ""));
+    };
+    box.append(f, sug); suggest();
+    box.appendChild(mk("p", "etip", "The flair is the tag on a client's post in that community. Click a community above to change its flair. No flair? Leave it empty."));
+    removed("subs", "Removed communities", editsOf("subs").hide.filter(h => isHidden("subs", h.k, roles)));
+  }
+  // ---- Facebook groups ----
+  if (p === "fb") {
+    head("Groups"); const chips = mk("div", "echips");
+    fbGroupsFor(roles).forEach(g => {
+      const w = mk("span", "echip"), n = mk("span", "enm", g.name), d = mk("button", "del", "×"); d.setAttribute("aria-label", "Remove " + g.name);
+      d.onclick = () => { hideThing("groups", String(g.id).toLowerCase(), g.name, scopeGigs()); done(`Removed ${g.name}. You can bring it back below.`); };
+      w.append(n, d); chips.appendChild(w);
+    });
+    if (!chips.children.length) chips.appendChild(mk("span", "empty", "No groups for this gig yet."));
+    box.appendChild(chips);
+    const f = mk("form", "eform"), ln = mk("input"), nm = mk("input"), add = mk("button", "btn small", "Add"); ln.type = nm.type = "text"; add.type = "submit";
+    ln.placeholder = "Group link, like facebook.com/groups/123456"; nm.placeholder = "Short name (optional)"; ln.setAttribute("aria-label", "Facebook group link"); nm.setAttribute("aria-label", "Group name"); remember(ln, "glink"); remember(nm, "gname");
+    f.append(ln, nm, add);
+    f.onsubmit = ev => {
+      ev.preventDefault(); const id = fbGroupId(ln.value);
+      if (!id) return toast("Paste the group's link, like facebook.com/groups/123456789");
+      const old = fbGroups.find(g => g.id === id), gigs = scopeGigs(), name = (nm.value.trim() || (old && old.name) || (/^\d+$/.test(id) ? "Group " + id.slice(-4) : id)).slice(0, 40);
+      unhideThing("groups", id.toLowerCase());
+      fbGroups = fbGroups.filter(g => g.id !== id).concat({ id, name, gigs: old && old.gigs && old.gigs.length && gigs.length ? [...new Set([...old.gigs, ...gigs])] : gigs });
+      store.set("pf.fbgroups", fbGroups); draft.glink = draft.gname = ""; saveEdits(); renderAll(); toast(`Added ${name}`);
+    };
+    box.appendChild(f);
+    removed("groups", "Removed groups", editsOf("groups").hide.filter(h => isHidden("groups", h.k, roles)));
+  }
+  const foot = mk("div", "efoot"), ok = mk("button", "btn small", "✓ Done");
+  ok.onclick = () => { editing = ""; editRow = null; draft = {}; renderFind(); }; foot.appendChild(ok);
+  box.appendChild(foot);
 }
 
 // ---- date check: shows exactly which dates each site gets ----
@@ -1186,7 +1441,7 @@ function rsSuggest(text) {
 function addSub(entry) {
   const gigs = [...$("rsGigs").querySelectorAll("input:not([data-all]):checked")].map(i => i.value);
   mySubs = mySubs.filter(m => m.s.toLowerCase() !== entry.s.toLowerCase()).concat({ ...entry, gigs });
-  store.set("pf.mysubs", mySubs); SUBS = buildSubs(); renderAll();
+  unhideThing("subs", entry.s.toLowerCase()); store.set("pf.mysubs", mySubs); saveEdits(); renderAll();
   rsSuggest($("rsName").value);
   rsMsg(`✓ Added r/${entry.s}: ${entry.f ? "only posts with the flair “" + entry.f + "”" : entry.w ? "posts with “" + entry.w + "”" : "every post"}${gigs.length ? ", for " + gigs.join(", ") : ", for all your gigs"}. Its searches are in the Reddit card on “Find clients”.`, "ok");
 }
@@ -1272,7 +1527,7 @@ const FB_GROUPS = [
 const fbGroupsFor = roles => {
   const mine = fbGroups.filter(g => !g.gigs || !g.gigs.length || g.gigs.some(x => roles.some(r => r.toLowerCase() === x.toLowerCase())));
   const have = new Set(mine.map(g => String(g.id).toLowerCase()));
-  return [...mine, ...FB_GROUPS.filter(g => !have.has(g.id.toLowerCase()) && roles.some(r => g.fits.test(r)))];
+  return [...mine, ...FB_GROUPS.filter(g => !have.has(g.id.toLowerCase()) && roles.some(r => g.fits.test(r)))].filter(g => !isHidden("groups", String(g.id).toLowerCase(), roles));
 };
 let fbActive = null;   // the picked group, if it fits the gigs on screen
 const fbGroupUrl = g => `https://www.facebook.com/groups/${encodeURIComponent(g.id)}/`;
@@ -1294,9 +1549,9 @@ function fbGroupBar(card, roles) {
       bar.appendChild(b);
     });
     if (fbActive) bar.appendChild(link("fbnew", "fb", fbNewestUrl(fbActive), `Open ${esc(fbActive.name)}: newest posts ↗`));
-    const add = document.createElement("a"); add.href = "#settings"; add.className = "fbadd"; add.textContent = "+ Add a group"; bar.appendChild(add);
+    const add = document.createElement("a"); add.href = "#settings"; add.className = "fbadd"; add.textContent = "+ Add or remove groups"; bar.appendChild(add);
   }
-  bar.querySelectorAll("a.fbadd").forEach(a => a.onclick = e => { e.preventDefault(); show("settings"); try { history.replaceState(null, "", "#settings"); } catch {} $("fbgroups").scrollIntoView({ block: "start" }); });
+  bar.querySelectorAll("a.fbadd").forEach(a => a.onclick = e => { e.preventDefault(); editing = "fb"; editRow = null; draft = {}; renderFind(); });
   card.insertBefore(bar, card.querySelector("ul"));
 }
 // "facebook.com/groups/123456789/?ref=share" -> "123456789"; "facebook.com/groups/artistsforhire" -> "artistsforhire"
@@ -1322,6 +1577,7 @@ $("fbForm").addEventListener("submit", e => {
   if (!id) return fbMsg("Paste the group's link, like facebook.com/groups/123456789.", "bad");
   const name = ($("fbName").value.trim() || (/^\d+$/.test(id) ? "Group " + id.slice(-4) : id)).slice(0, 40);
   const gigs = [...$("fbGigs").querySelectorAll("input:not([data-all]):checked")].map(i => i.value);
+  unhideThing("groups", id.toLowerCase()); saveEdits();
   fbGroups = fbGroups.filter(g => g.id !== id).concat({ id, name, gigs });
   store.set("pf.fbgroups", fbGroups);
   if (!fbPick) { fbPick = id; store.set("pf.fbgroup", id); }
@@ -1334,6 +1590,7 @@ function renderFbMine() {
   if (!fbGroups.length) { el.innerHTML = `<span class="empty">None yet.</span>`; return; }
   const wrap = document.createElement("div"); wrap.className = "mygigs";
   fbGroups.forEach((g, i) => {
+    const gone = hideOf("groups", String(g.id).toLowerCase()); if (gone && !gone.gigs.length) return;
     const s = document.createElement("span"); s.className = "mygig";
     s.innerHTML = `${esc(g.name)}${g.gigs && g.gigs.length ? " · " + esc(g.gigs.join(", ")) : ""}<button type="button" aria-label="Remove ${esc(g.name)}">×</button>`;
     s.querySelector("button").onclick = () => { fbGroups.splice(i, 1); store.set("pf.fbgroups", fbGroups); if (fbPick === g.id) { fbPick = ""; store.set("pf.fbgroup", ""); } renderAll(); };
@@ -1346,6 +1603,7 @@ function renderMySubs() {
   if (!mySubs.length) { el.innerHTML = `<span class="empty">None yet.</span>`; return; }
   const wrap = document.createElement("div"); wrap.className = "mygigs";
   mySubs.forEach((m, i) => {
+    const gone = hideOf("subs", m.s.toLowerCase()); if (gone && !gone.gigs.length) return;
     const s = document.createElement("span"); s.className = "mygig";
     s.innerHTML = `r/${esc(m.s)} · ${esc(m.f ? m.f : m.w ? "“" + m.w + "”" : m.w === "" ? "every post" : "“hiring”")}${m.gigs && m.gigs.length ? " · " + esc(m.gigs.join(", ")) : ""}<button type="button" aria-label="Remove r/${esc(m.s)}">×</button>`;
     s.querySelector("button").onclick = () => { mySubs.splice(i, 1); store.set("pf.mysubs", mySubs); SUBS = buildSubs(); renderAll(); };
@@ -1480,14 +1738,14 @@ function renderFind() {
     S = multiSearches(roles);
   }
   box.append(
-    platformCard("x", S.x, { note: S.xNote, key: "x" + roles.length }),
-    platformCard("reddit", S.reddit, { subs: subsForAll(roles), key: "r" + roles.join("|") }),
-    ((fbActive = fbGroupsFor(roles).find(g => g.id === fbPick) || null), platformCard("fb", S.fb, { note: fbActive ? "Searches inside " + fbActive.name + ". Pick “All of Facebook” to search everywhere." : "Opens with “Recent posts” on. If Facebook shows old posts, tap “Recent posts” on the left.", key: "f" + roles.length, groups: roles })),
-    platformCard("bsky", S.bsky, { key: "b" + roles.length }),
-    platformCard("itch", S.itch, { key: "i" + roles.length, itch: true, note: "Game devs post jobs on itch.io's “Help Wanted or Offered” forum. Client posts say [Paid] or LFS (looking for someone); LFP / [For Hire] are other artists." }),
-    platformCard("x", CLEVER, { wide: true, key: "clever", title: "Sneaky client posts on X", hint: "clients who dodge bots and skip the word “hiring”" }),
+    platformCard("x", S.x, { roles, note: S.xNote, key: "x" + roles.length }),
+    platformCard("reddit", S.reddit, { roles, subs: subsForAll(roles), key: "r" + roles.join("|") }),
+    ((fbActive = fbGroupsFor(roles).find(g => g.id === fbPick) || null), platformCard("fb", S.fb, { roles, note: fbActive ? "Searches inside " + fbActive.name + ". Pick “All of Facebook” to search everywhere." : "Opens with “Recent posts” on. If Facebook shows old posts, tap “Recent posts” on the left.", key: "f" + roles.length, groups: roles })),
+    platformCard("bsky", S.bsky, { roles, key: "b" + roles.length }),
+    platformCard("itch", S.itch, { roles, key: "i" + roles.length, itch: true, note: "Game devs post jobs on itch.io's “Help Wanted or Offered” forum. Client posts say [Paid] or LFS (looking for someone); LFP / [For Hire] are other artists." }),
+    platformCard("x", CLEVER, { roles, wide: true, key: "clever", title: "Sneaky client posts on X", hint: "clients who dodge bots and skip the word “hiring”" }),
   );
-  $("ready").textContent = `${S.x.length + S.reddit.length + S.fb.length + S.bsky.length + S.itch.length + CLEVER.length} searches ready`;
+  $("ready").textContent = `${[...box.children].reduce((n, c) => n + (c.n || 0), 0)} searches ready`;
 }
 
 function renderSettings() {
@@ -1698,7 +1956,7 @@ function wireAutocomplete(formId, inputId, boxId, select) {
 wireAutocomplete("quickForm", "quickAdd", "quickSugg", true);
 wireAutocomplete("addForm", "kwInput", "kwSugg", false);
 $("reset").addEventListener("click", () => {
-  keywords = DEFAULTS.slice(); current = keywords[0]; selected = [current]; multi = false; $("real").checked = true; setDays(1); save(); renderAll(); show("find");
+  keywords = DEFAULTS.slice(); current = keywords[0]; selected = [current]; multi = false; $("real").checked = true; setDays(1); edits = {}; editing = ""; saveEdits(); save(); renderAll(); show("find");
 });
 
 // tabs with #hash so each section can be bookmarked
